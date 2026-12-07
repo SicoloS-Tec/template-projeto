@@ -1,0 +1,22 @@
+name: Segurança
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 9 * * 1" # segundas, 06:00 (America/Sao_Paulo)
+
+permissions:
+  contents: read
+  security-events: write
+  actions: read
+  pull-requests: read
+
+jobs:
+  security:
+    name: security
+    uses: SicoloS-Tec/.github/.github/workflows/security.yml@main
+    with:
+      languages: python

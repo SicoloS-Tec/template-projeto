@@ -1,0 +1,13 @@
+name: Título do PR
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  pr-title:
+    name: pr-title
+    uses: SicoloS-Tec/.github/.github/workflows/pr-title.yml@main

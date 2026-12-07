@@ -1,0 +1,4 @@
+# Donos do código: revisão obrigatória (com "Require review from Code Owners" ativado na branch main).
+# TODO: criar a equipe @SicoloS-Tec/tech-leads com permissão de escrita no repositório.
+*                    @SicoloS-Tec/tech-leads
+/.github/            @SicoloS-Tec/tech-leads

@@ -1,0 +1,80 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# --- Segredos e configuração local (NUNCA versionar; repositório público) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*.cer
+secrets/
+credentials*.json
+*.kdbx
+
+# --- Artefatos de RPA / execução ---
+logs/
+*.log
+screenshots/
+prints/
+evidencias/
+output/
+saida/
+downloads/
+temp/
+tmp/
+*.tmp
+*.bak
+~$*
+
+# --- Dados (podem conter dados de clientes / LGPD) ---
+data/
+dados/
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+*.pdf
+!docs/**/*.pdf
+*.db
+*.sqlite
+*.sqlite3
+*.mdb
+*.accdb
+
+# --- Drivers de navegador e perfis ---
+chromedriver*
+msedgedriver*
+geckodriver*
+selenium-profile/
+user-data-dir/
+
+# --- Power Platform / Power BI ---
+*.pbix
+.pac/
+*.msapp
+
+# --- IDEs e SO ---
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,17 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: ci
+    uses: SicoloS-Tec/.github/.github/workflows/python-ci.yml@main
+    with:
+      python-versions: '["3.10", "3.12"]'
