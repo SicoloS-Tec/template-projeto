@@ -1,22 +1,28 @@
 version: 2
 updates:
-  - package-ecosystem: "pip"
-    directory: "/"
+  - package-ecosystem: pip
+    directory: /
     schedule:
-      interval: "weekly"
-      day: "monday"
-      timezone: "America/Sao_Paulo"
+      interval: weekly
+      day: monday
+      timezone: America/Sao_Paulo
+    groups:
+      dev-tools:
+        patterns: ["*"]
+    labels: [dependencies]
     commit-message:
-      prefix: "chore(deps)"
-    labels: ["dependencies"]
+      prefix: build
     open-pull-requests-limit: 5
 
-  - package-ecosystem: "github-actions"
-    directory: "/"
+  - package-ecosystem: github-actions
+    directory: /
     schedule:
-      interval: "weekly"
-      day: "monday"
-      timezone: "America/Sao_Paulo"
+      interval: weekly
+      day: monday
+      timezone: America/Sao_Paulo
+    groups:
+      actions:
+        patterns: ["*"]
+    labels: [dependencies, ci]
     commit-message:
-      prefix: "ci(deps)"
-    labels: ["dependencies", "área: infra/ci"]
+      prefix: ci

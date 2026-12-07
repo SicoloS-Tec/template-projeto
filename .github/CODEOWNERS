@@ -1,4 +1,5 @@
 # Donos do código: revisão obrigatória (com "Require review from Code Owners" ativado na branch main).
 # TODO: criar a equipe @SicoloS-Tec/tech-leads com permissão de escrita no repositório.
+# Ao surgirem equipes especializadas, detalhe por pasta (ex.: /src/robo_x/, /docs/).
 *                    @SicoloS-Tec/tech-leads
 /.github/            @SicoloS-Tec/tech-leads

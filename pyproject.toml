@@ -7,27 +7,73 @@ name = "projeto"            # TODO: renomear para o nome do projeto
 version = "0.1.0"
 description = "Descrição do projeto (TODO)"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.13"
 dependencies = []
 
 [project.optional-dependencies]
 dev = [
   "pytest>=8",
   "ruff>=0.6",
+  "mypy>=1.13",
+  "coverage[toml]>=7.6",
+  "bandit>=1.8",
 ]
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-pythonpath = ["src"]
-addopts = "-ra"
-
 [tool.ruff]
+target-version = "py313"
 line-length = 100
-target-version = "py310"
 src = ["src", "tests"]
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "B", "UP", "N"]
+select = [
+  "A", "ANN", "ARG", "B", "BLE", "C4", "D", "DTZ", "E", "ERA", "F", "I", "ISC",
+  "N", "PERF", "PIE", "PL", "PT", "PTH", "PYI", "RET", "RSE", "RUF", "S", "SIM", "SLF",
+  "T10", "T20", "TC", "UP", "W",
+]
+ignore = [
+  "D105",  # métodos mágicos documentados quando relevante
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = [
+  "S101", "D", "ANN", "ARG", "PLR2004", "SLF001", "PT011", "BLE001", "PLC0415",
+  "N", "S105", "S106", "S108", "S311", "PLW0108", "PT012",
+]
+
+[tool.ruff.format]
+docstring-code-format = true
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+warn_unreachable = true
+enable_error_code = ["ignore-without-code", "redundant-expr", "truthy-bool", "possibly-undefined"]
+mypy_path = ["src"]
+files = ["src"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = ["-ra", "--strict-markers", "--strict-config", "--import-mode=importlib"]
+filterwarnings = ["error"]
+xfail_strict = true
+
+[tool.coverage.run]
+branch = true
+source = ["projeto"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+skip_covered = true
+exclude_also = ["if TYPE_CHECKING:", "\\.\\.\\.$", "raise NotImplementedError"]
+
+[tool.bandit]
+exclude_dirs = ["tests", ".venv"]
